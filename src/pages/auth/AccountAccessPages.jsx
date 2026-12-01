@@ -334,11 +334,11 @@ export function SignupPage() {
             <div className="form-grid">
               <div className="field">
                 <label htmlFor="signup-name">Your name</label>
-                <Input id="signup-name" autoFocus autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
+                <Input id="signup-name" autoFocus autoComplete="off" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
               </div>
               <div className="field">
                 <label htmlFor="signup-company">Company</label>
-                <Input id="signup-company" autoComplete="organization" value={f.company} onChange={(e) => setF({ ...f, company: e.target.value })} />
+                <Input id="signup-company" autoComplete="off" value={f.company} onChange={(e) => setF({ ...f, company: e.target.value })} />
               </div>
             </div>
             <div className="field">
@@ -346,7 +346,7 @@ export function SignupPage() {
               <Input
                 id="signup-email"
                 type="email"
-                autoComplete="email"
+                autoComplete="off"
                 placeholder="you@company.com"
                 value={f.email}
                 onChange={(e) => setF({ ...f, email: e.target.value })}

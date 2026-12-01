@@ -52,7 +52,7 @@ export function NotificationSettingsPage() {
         const events = [...new Set([...Object.keys(EVENT_LABEL), ...Object.keys(v.preferences)])];
         return (
           <div className="table-wrap">
-            <table className="table" style={{ margin: '-8px -24px' }}>
+            <table className="table" style={{ margin: '-8px 0' }}>
               <thead>
                 <tr>
                   <th>Alert</th>

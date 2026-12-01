@@ -215,7 +215,7 @@ export function ConversationTab({ campaign }) {
   return (
     <SectionCard
       title="Conversation"
-      description={flow.saving ? 'Saving draft…' : flow.dirty ? 'Unsaved changes — autosaving…' : 'Draft saved. Type {{ to insert a variable.'}
+      description={flow.saving ? 'Saving draft…' : flow.dirty ? 'Unsaved changes — autosaving…' : 'Draft saved successfully.'}
       section={flow}
       actions={
         <Button size="sm" variant="ghost" icon={<CheckCircle2 />} loading={validating} onClick={validate}>
@@ -245,7 +245,7 @@ export function ConversationTab({ campaign }) {
               ))}
             </div>
           )}
-          <Field label="Greeting" hint="The first thing the agent says when it speaks first.">
+          <Field label="Greeting" hint="The first thing the agent says when it speaks first. Type {{ to insert a variable.">
             <PromptField rows={2} value={f.greeting} variables={vars} onChange={(v) => patch({ greeting: v })} />
           </Field>
           <Field label="Instructions (system prompt)">

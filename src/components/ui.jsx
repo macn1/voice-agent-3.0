@@ -373,9 +373,16 @@ export const errMsg = (e) =>
     ? `Not available yet — ${SERVICE_LABEL[e.service]} doesn't serve this route.`
     : e?.fields?.length
       ? e.fields.map((f) => (f.field_id ? `${f.field_id}: ${f.message}` : f.message)).join('; ')
-      : (CODE_COPY[e?.code] ?? e?.message ?? REFUSAL_COPY[e?.code] ?? (typeof e === 'string' ? e : 'Something went wrong.'));
+      : finishSentence(CODE_COPY[e?.code] ?? e?.message ?? REFUSAL_COPY[e?.code] ?? (typeof e === 'string' ? e : 'Something went wrong.'));
 
 const sentence = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+// Server messages can arrive lowercase and unpunctuated ("an account with this email already exists").
+function finishSentence(s) {
+  if (typeof s !== 'string') return s;
+  const t = sentence(s.trim());
+  return t && !/[.!?…]$/.test(t) ? `${t}.` : t;
+}
 
 /**
  * A failed save, split for a form: `fields` holds the 422 messages of the form's own
