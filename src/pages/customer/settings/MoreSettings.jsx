@@ -803,7 +803,7 @@ export function CreditsPage() {
           <div className="grid-2" style={{ alignItems: 'start' }}>
             <div className="hero-plan">
               <div style={{ position: 'relative', zIndex: 1 }}>
-                <div className="eyebrow" style={{ color: '#a9a8a5' }}>
+                <div className="eyebrow" style={{ color: 'var(--faint)' }}>
                   Credit balance
                 </div>
                 <div className="text-metric-lg" style={{ marginTop: 10 }}>

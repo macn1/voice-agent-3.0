@@ -1,0 +1,134 @@
+/* ==================================================================
+   App theme layer.
+
+   tokens.css (copied verbatim from the design handoff) is the source of
+   truth. This file maps the app's long-standing variable names (--bg,
+   --text, --accent-soft, --radius, ...) onto those tokens so every
+   existing stylesheet picks up the brand without per-selector edits.
+
+   Light = handoff values exactly.
+   Dark  = DERIVED (the handoff has no dark theme): the same warm hues on
+           a warm near-black ground. Only the core tokens are overridden;
+           every alias below resolves from them.
+   ================================================================== */
+
+:root {
+  /* App decisions on top of the handoff tokens ---------------------- */
+  /* --muted was the faint grey (#a09b95, ~2.5:1). The app uses --muted for
+     readable secondary text, so it maps to the AA-safe lead colour. */
+  --muted: var(--au-color-text-lead);
+
+  --scrim: rgba(17, 17, 17, 0.4); /* dialog overlay (new value, see guide) */
+  --scrim-blur: var(--au-blur-md);
+  --shadow-rgb: 60, 40, 20; /* warm shadow tint */
+
+  /* Surfaces --------------------------------------------------------- */
+  --bg: var(--background);
+  --sidebar-bg: color-mix(in srgb, var(--surface) 55%, var(--background));
+  --surface-2: color-mix(in srgb, var(--surface) 50%, var(--background));
+  --border-strong: color-mix(in srgb, var(--border), var(--foreground) 14%);
+  --divider: color-mix(in srgb, var(--border) 55%, var(--background));
+  --gray-bg: var(--background-secondary);
+
+  /* Text ------------------------------------------------------------- */
+  --text: var(--foreground);
+  --text-2: var(--au-color-text-footer-link);
+  --faint: color-mix(in srgb, var(--secondary), var(--foreground) 14%); /* >= 4.5:1 on ivory and white */
+  --ink: var(--dark);
+  --on-ink: var(--surface);
+
+  /* Accent (copper) -------------------------------------------------- */
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  --accent-border: color-mix(in srgb, var(--accent) 45%, var(--surface));
+  --accent-ink: color-mix(in srgb, var(--au-color-warm-step-how), var(--au-color-neutral-ink) 22%); /* copper text on light, AA (>= 4.5:1 on ivory and on the soft copper tint) */
+  --ring: var(--accent);
+
+  /* Semantic --------------------------------------------------------- */
+  --meter: var(--au-color-semantic-success-ink);
+  --green: var(--au-color-semantic-success-ink);
+  --green-bg: color-mix(in srgb, var(--au-color-semantic-success) 28%, var(--surface));
+  --amber: var(--au-color-warm-highlight-text);
+  --amber-bg: color-mix(in srgb, var(--au-color-warm-amber) 12%, var(--surface));
+  --red: var(--au-color-semantic-error);
+  --red-bg: var(--au-color-semantic-live-bg);
+  /* The brand has no blue. Informational states use neutral ink on ivory. */
+  --blue: var(--au-color-neutral-muted-ink);
+  --blue-bg: var(--background-secondary);
+
+  /* Radii: 8 / 12 / 16 / 24, pills are full ------------------------- */
+  --radius-sm: var(--au-radius-lg);
+  --radius: var(--au-radius-xl);
+  --radius-lg: var(--au-radius-2xl);
+  --radius-xl: var(--au-radius-panel);
+  --radius-pill: var(--au-radius-full);
+
+  /* Shadows: long, low, warm ----------------------------------------- */
+  --shadow-xs: 0 1px 2px rgba(var(--shadow-rgb), 0.08);
+  --shadow-sm: var(--au-shadow-card-border);
+  --shadow-md: var(--au-shadow-panel);
+  --shadow-ink: var(--au-shadow-button-dark);
+  --shadow-glow: var(--au-shadow-button-dark-hover);
+
+  /* Control sizes: fixed, not the website's viewport unit ------------ */
+  --control-h: 36px;
+  --control-h-lg: 50px;
+
+  /* Motion shorthand used by app CSS --------------------------------- */
+  --ease: var(--au-motion-easing-reveal);
+  --dur-fast: var(--au-motion-duration-fast);
+  --dur: var(--au-motion-duration-medium);
+  --dur-slow: var(--au-motion-duration-slow);
+
+  --sidebar-w: 280px;
+  --sidebar-w-collapsed: 88px;
+  --sidebar-ease: 280ms var(--au-motion-easing-reveal);
+  --gutter-left: 76px;
+  --gutter-right: 40px;
+
+  color-scheme: light;
+}
+
+/* Dark (derived). Core tokens only; everything above follows. -------- */
+:root[data-theme='dark'] {
+  --background: #131110;
+  --background-secondary: #1b1816;
+  --surface: #1f1c1a;
+  --surface-glass: rgba(31, 28, 26, 0.6);
+  --foreground: #f3eee8;
+  --secondary: #a39b92;
+  --border: #302b27;
+  --dark: #f3eee8; /* "ink" buttons invert */
+  --accent-light: #e7c6a4;
+  --accent-ink: var(--au-color-text-on-dark-eyebrow);
+  --au-color-text-lead: #c9c1b8;
+  --au-color-text-footer-link: #d9d2c9;
+  --au-color-neutral-muted-ink: #b7afa6;
+  --au-color-semantic-success-ink: #5fd9ae;
+  --au-color-warm-highlight-text: #f0a04b;
+  --au-color-semantic-error: #f08a76;
+  --au-color-semantic-live-bg: rgba(224, 72, 72, 0.14);
+  --scrim: rgba(0, 0, 0, 0.6);
+  --shadow-rgb: 0, 0, 0;
+  --au-shadow-card-border: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+  --au-shadow-panel: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
+  --au-shadow-button-dark: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+/* Phase 3 additions: fixed values and palettes that the handoff does not
+   name but the product UI needs. Components reference these, never hex. */
+:root {
+  --on-accent: var(--au-color-neutral-ink); /* ink on copper is 5.3:1, white is 3.6:1 */
+  --white: #ffffff; /* fixed white: thumbs, text on always-dark panels */
+  --panel-dark: var(--au-color-neutral-ink); /* always-dark panels (device mocks, hero cards) */
+  --panel-dark-2: color-mix(in srgb, var(--au-color-neutral-ink), var(--white) 8%);
+  --panel-dark-3: color-mix(in srgb, var(--au-color-neutral-ink), var(--white) 16%);
+  --on-dark: color-mix(in srgb, var(--white) 88%, transparent);
+  --on-dark-muted: var(--au-color-text-on-dark-lead);
+
+  /* Chart / category palette: brand-led, four distinguishable hues */
+  --series-1: var(--accent);
+  --series-2: var(--au-color-semantic-success-confirmed);
+  --series-3: var(--au-color-neutral-muted-ink);
+  --series-4: var(--au-color-warm-amber);
+}

@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Search, Trash2, UserRound } from 'lucide-react';
-import { useCreateAgentMutation, useDeleteAgentMutation, useListAgentsQuery, useListVoicesQuery } from '../../../store/api/flowApi';
-import { Async, Button, ConfirmDialog, EmptyState, errMsg, Field, Input, Modal, PageHeader, useToast } from '../../../components/ui';
-import { DEFAULT_VOICE, findVoice } from './pickers';
+import { useCreateAgentMutation, useDeleteAgentMutation, useListAgentsQuery, useListCampaignsQuery, useListVoicesQuery } from '../../../store/api/flowApi';
+import { Async, Button, ConfirmDialog, EmptyState, errMsg, Field, Input, Modal, PageHeader, Skeleton, useToast } from '../../../components/ui';
+import { DEFAULT_VOICE, findVoice, useLanguages } from './pickers';
+import { CampaignsCell } from './cells/CampaignsCell';
+import { LanguageCell } from './cells/LanguageCell';
 
 /** Agents are who speaks on calls (Riya, Ramesh): name, role, voice. What the calls are for is a campaign. */
 export function AgentsPage() {
@@ -12,6 +14,15 @@ export function AgentsPage() {
   const [q, setQ] = useState('');
   const list = useListAgentsQuery({ limit: 200 });
   const voices = useListVoicesQuery();
+  const langs = useLanguages();
+  const langName = useMemo(() => new Map((langs.data ?? []).map((l) => [l.code, l.name])), [langs.data]);
+  const campaignList = useListCampaignsQuery({ limit: 200 });
+  const byAgent = useMemo(() => {
+    if (!campaignList.data) return null;
+    const m = new Map();
+    for (const c of campaignList.data.items) m.set(c.agent_id, [...(m.get(c.agent_id) ?? []), c]);
+    return m;
+  }, [campaignList.data]);
   const [deleteAgent] = useDeleteAgentMutation();
   const [removing, setRemoving] = useState(null);
   const [creating, setCreating] = useState(false);
@@ -53,7 +64,7 @@ export function AgentsPage() {
                       <th>Role</th>
                       <th>Voice</th>
                       <th>Language</th>
-                      <th className="num">Campaigns</th>
+                      <th>Campaigns</th>
                       <th />
                     </tr>
                   </thead>
@@ -63,8 +74,23 @@ export function AgentsPage() {
                         <td className="cell-main">{a.name}</td>
                         <td className="muted">{a.role || '—'}</td>
                         <td>{voiceName(a)}</td>
-                        <td className="muted">{a.language ?? '—'}</td>
-                        <td className="num">{a.campaigns ?? 0}</td>
+                        <td>
+                          <LanguageCell
+                            languages={[{ code: a.language ?? 'en-IN', name: langName.get(a.language ?? 'en-IN') }]}
+                            onAdd={() => navigate(`/agents/${a.id}`)}
+                          />
+                        </td>
+                        <td>
+                          {byAgent ? (
+                            <CampaignsCell
+                              campaigns={byAgent.get(a.id) ?? []}
+                              onOpen={(c) => navigate(`/campaigns/${c.id}`)}
+                              onCreate={() => navigate(`/campaigns/new?agent=${a.id}`)}
+                            />
+                          ) : (
+                            <Skeleton h={22} w={120} />
+                          )}
+                        </td>
                         <td className="actions" onClick={(e) => e.stopPropagation()}>
                           <Button size="sm" variant="ghost" icon={<Trash2 />} title="Delete" onClick={() => setRemoving(a)} />
                         </td>
@@ -75,6 +101,7 @@ export function AgentsPage() {
               </div>
             ) : (
               <EmptyState
+                art={!items.length}
                 icon={<UserRound />}
                 title={items.length ? 'No agents match' : 'No agents yet'}
                 description={items.length ? 'Try another search.' : 'Create an agent, give it a name and a voice, then put it on a campaign.'}

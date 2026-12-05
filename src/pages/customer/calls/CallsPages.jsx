@@ -723,7 +723,7 @@ function TranscriptLine({ t, active, onClick }) {
       <span
         className="who"
         style={{
-          color: t.speaker === 'agent' ? 'var(--series-1, #2a78d6)' : t.speaker === 'tool' ? 'var(--accent)' : undefined,
+          color: t.speaker === 'agent' ? 'var(--series-1)' : t.speaker === 'tool' ? 'var(--accent)' : undefined,
         }}
       >
         {t.speaker}

@@ -5,6 +5,8 @@ import { loginErrorMessage, useAuth } from '../../lib/auth';
 import { Button, Input } from '../../components/ui';
 import { ThemeToggle } from '../../components/Shell';
 import { useTheme } from '../../lib/theme';
+import { Reveal } from '../../components/motion';
+import { HeroArt as LiveHeroArt } from '../../visuals';
 import { HeroArt, LogoMark, Wordmark } from '../../components/Logo';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -41,17 +43,27 @@ export function BrandAuthLayout({ title, soft, lead, children }) {
   const { theme } = useTheme();
   return (
     <div className="login">
-      <img className="login-art" src={theme === 'dark' ? '/dark.png' : '/hero.png'} alt="" aria-hidden="true" draggable="false" />
+      {theme === 'dark' ? (
+        <div className="login-art login-art-live" aria-hidden="true">
+          <LiveHeroArt use3d variant="dark" noImage fallbackSrc="/dark.png" />
+        </div>
+      ) : (
+        <div className="login-art login-art-live" aria-hidden="true">
+          <LiveHeroArt use3d />
+        </div>
+      )}
       <section className="login-intro">
         <div className="login-brand">
           <LogoMark size={44} />
           <Wordmark height={11} />
         </div>
         <div className="login-copy">
-          <h1>
+          <Reveal as="h1" y={18}>
             {title} <span className="soft">{soft}</span>
-          </h1>
-          <p className="lead">{lead}</p>
+          </Reveal>
+          <Reveal as="p" className="lead" y={12} delay={0.15}>
+            {lead}
+          </Reveal>
         </div>
         <div className="muted small login-foot">© {new Date().getFullYear()} Aurlynn · Voice agents for India</div>
       </section>

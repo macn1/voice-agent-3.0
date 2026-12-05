@@ -383,7 +383,7 @@ function Quality({ filters }) {
                 <ShareBar
                   parts={[
                     { label: 'Positive', value: tot.positive, color: SERIES[2] },
-                    { label: 'Neutral', value: tot.neutral, color: '#b8b6b1' },
+                    { label: 'Neutral', value: tot.neutral, color: 'var(--faint)' },
                     { label: 'Negative', value: tot.negative, color: SERIES[1] },
                   ]}
                 />

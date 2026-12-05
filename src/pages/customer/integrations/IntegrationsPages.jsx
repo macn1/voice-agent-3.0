@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Mail, MessageCircle, Phone, Plug, RefreshCw, Unplug } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight, Mail, MessageCircle, Phone, Plug, RefreshCw, Unplug } from 'lucide-react';
 import {
   useConnectCalendarMutation,
   useConnectIntegrationMutation,
@@ -25,6 +25,7 @@ import { useListConnectionsQuery, useListNumbersQuery } from '../../../store/api
 import { dateTime, number, titleCase } from '../../../lib/format';
 import { asList } from '../../../lib/normalize';
 import { Async, Badge, Button, ConfirmDialog, EmptyState, errMsg, Field, Input, Modal, PageHeader, SegmentTabs, Skeleton, StatusBadge, Toggle, useToast } from '../../../components/ui';
+import { ClayIcon } from '../../../components/PixelHero';
 import { CopyField, MappingEditor, SectionCard, Select, useSection, WeekdayPicker } from '../../../components/forms';
 
 /** Sync / call-logging / lookup settings: GET + PUT for one kind. */
@@ -33,6 +34,8 @@ function useIntegrationSetting(provider, kind) {
 }
 
 const CATEGORY_LABEL = { crm: 'CRM', automation: 'Automation', calendar: 'Calendar' };
+// Motion of the icon tile (same set as the Developers cards), by category.
+const CATEGORY_MOTION = { crm: 'pulse', calendar: 'nudge', automation: 'pulse' };
 const isCalendar = (item) => item?.category === 'calendar';
 
 /** Catalog of everything that can be connected (INT-F2). */
@@ -74,21 +77,18 @@ export function IntegrationsPage() {
                   <h2 className="text-subheading" style={{ marginBottom: 12 }}>
                     {CATEGORY_LABEL[cat] ?? titleCase(cat)}
                   </h2>
-                  <div className="grid-3">
+                  <div className="code-grid">
                     {list.map((i) => (
-                      <Link key={i.key} to={`/integrations/${i.key}`} className="card card-pad stack" style={{ gap: 10, textDecoration: 'none', color: 'inherit' }}>
-                        <div className="row between">
-                          <span className="clay fw-bold" style={{ width: 44, height: 44, borderRadius: 12 }}>
-                            {i.name[0]}
-                          </span>
+                      <Link key={i.key} to={`/integrations/${i.key}`} className="code-card has-badge">
+                        <div className="code-card-head">
+                          <ClayIcon motion={CATEGORY_MOTION[i.category]} size="sm">
+                            <span className="clay-text">{i.name[0]}</span>
+                          </ClayIcon>
                           {i.connected ? <Badge tone="green">Connected</Badge> : <Badge plain>{i.auth_type === 'oauth' ? 'Sign in' : 'API key'}</Badge>}
                         </div>
-                        <div>
-                          <div className="card-title">{i.name}</div>
-                          <p className="muted small" style={{ margin: '4px 0 0' }}>
-                            {i.description}
-                          </p>
-                        </div>
+                        <h3>{i.name}</h3>
+                        <p>{i.description}</p>
+                        <ChevronRight className="chev" aria-hidden />
                       </Link>
                     ))}
                   </div>
@@ -125,10 +125,11 @@ function ChannelCards() {
       <h2 className="text-subheading" style={{ marginBottom: 12 }}>
         Channels
       </h2>
-      <div className="grid-3">
+      <div className="code-grid">
         <ChannelCard
           to="/numbers"
-          icon={<Phone />}
+          icon={Phone}
+          motion="ring"
           name="Phone"
           state={numbers}
           badge={n || k ? <Badge tone="green">Connected</Badge> : <Badge plain>Not set up</Badge>}
@@ -137,7 +138,8 @@ function ChannelCards() {
         />
         <ChannelCard
           to="/channels/whatsapp"
-          icon={<MessageCircle />}
+          icon={MessageCircle}
+          motion="nudge"
           name="WhatsApp"
           state={whatsapp}
           badge={real.length ? <Badge tone="green">Connected</Badge> : demo ? <Badge tone="amber">Demo</Badge> : <Badge plain>Not connected</Badge>}
@@ -152,7 +154,8 @@ function ChannelCards() {
         />
         <ChannelCard
           to="/integrations/email"
-          icon={<Mail />}
+          icon={Mail}
+          motion="fly"
           name="Email"
           state={email}
           badge={
@@ -174,30 +177,25 @@ function ChannelCards() {
   );
 }
 
-function ChannelCard({ to, icon, name, state, badge, detail, sub }) {
+function ChannelCard({ to, icon, motion, name, state, badge, detail, sub }) {
   const failed = state.isError && state.data === undefined;
   const loading = !failed && state.data === undefined;
   return (
-    <Link to={to} className="card card-pad stack" style={{ gap: 10, textDecoration: 'none', color: 'inherit' }}>
-      <div className="row between">
-        <span className="clay" style={{ width: 44, height: 44, borderRadius: 12 }}>
-          {icon}
-        </span>
+    <Link to={to} className="code-card has-badge">
+      <div className="code-card-head">
+        <ClayIcon icon={icon} motion={motion} size="sm" />
         {!loading && !failed && badge}
       </div>
-      <div style={{ minWidth: 0 }}>
-        <div className="card-title">{name}</div>
-        {loading ? (
-          <Skeleton h={14} w="60%" style={{ marginTop: 6 }} />
-        ) : (
-          <div className="fw-medium small" style={{ marginTop: 4, overflowWrap: 'anywhere' }}>
-            {failed ? "Couldn't load the status" : detail}
-          </div>
-        )}
-        <p className="muted small" style={{ margin: '4px 0 0' }}>
-          {sub}
-        </p>
-      </div>
+      <h3>{name}</h3>
+      {loading ? (
+        <Skeleton h={14} w="60%" style={{ marginTop: 2 }} />
+      ) : (
+        <div className="fw-medium small" style={{ overflowWrap: 'anywhere' }}>
+          {failed ? "Couldn't load the status" : detail}
+        </div>
+      )}
+      <p>{sub}</p>
+      <ChevronRight className="chev" aria-hidden />
     </Link>
   );
 }
