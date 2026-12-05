@@ -131,7 +131,7 @@ export function PlanPage() {
           >
             <div>
               <div className="row" style={{ gap: 10 }}>
-                <span className="eyebrow" style={{ color: '#a9a8a5' }}>
+                <span className="eyebrow" style={{ color: 'var(--faint)' }}>
                   Current plan
                 </span>
                 <Badge>{titleCase(subscription.status)}</Badge>

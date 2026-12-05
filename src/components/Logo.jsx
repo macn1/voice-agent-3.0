@@ -68,12 +68,12 @@ export function HeroArt() {
       <svg className="branch" viewBox="0 0 300 330">
         <defs>
           <linearGradient id="leaf-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#7a8650" />
-            <stop offset="1" stopColor="#2f3a1f" />
+            <stop offset="0" style={{ stopColor: 'var(--au-color-warm-step-copper)' }} />
+            <stop offset="1" style={{ stopColor: 'var(--au-color-warm-step-how)' }} />
           </linearGradient>
         </defs>
         {STEMS.map((d) => (
-          <path key={d} d={d} fill="none" stroke="#4b4632" strokeWidth="2" strokeLinecap="round" />
+          <path key={d} d={d} fill="none" stroke="var(--au-color-warm-step-how)" strokeWidth="2" strokeLinecap="round" />
         ))}
         {LEAVES.map(([x, y, a, l], i) => (
           <ellipse key={i} cx={x + l / 2} cy={y} rx={l / 2} ry={l / 5.2} fill="url(#leaf-g)" transform={`rotate(${a} ${x} ${y})`} />

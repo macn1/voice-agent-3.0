@@ -1,0 +1,263 @@
+/* ==================================================================
+   Component skin (Phase 3). Loaded after global/modules/typography so
+   it wins at equal specificity. Everything reads tokens; the handoff's
+   look (pill controls, glass cards, warm shadows, copper focus) is
+   applied here, adapted for dense product screens:
+     - fixed control sizes (36 / 30 / 50), not the website's viewport unit
+     - hover lifts are 1px, not 2-7px
+   ================================================================== */
+
+/* Headings: Sora ------------------------------------------------------ */
+h1, h2, h3, .page-head h1, .modal-head h2, .card-head h2 {
+  font-family: var(--font-family-heading);
+  letter-spacing: var(--letter-spacing-title);
+}
+
+/* Eyebrows and micro labels: JetBrains Mono, tracked, uppercase ------- */
+.eyebrow,
+.nav-label,
+.table th {
+  font-family: var(--font-family-mono);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+}
+.eyebrow { color: var(--accent-ink); font-size: var(--font-size-eyebrow); }
+
+/* Buttons ------------------------------------------------------------- */
+.btn {
+  height: var(--control-h);
+  padding: 0 18px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  letter-spacing: 0.005em;
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+.btn:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--au-color-border-card-hover);
+}
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); box-shadow: var(--shadow-ink); }
+.btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 88%, var(--accent));
+  border-color: transparent;
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+.btn.primary:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.accent:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); border-color: transparent; }
+.btn.danger { color: var(--red); border-color: color-mix(in srgb, var(--red) 28%, var(--surface)); }
+.btn.danger.solid { background: var(--red); border-color: var(--red); color: var(--surface); }
+.btn.ghost:hover:not(:disabled) { background: var(--background-secondary); border-color: transparent; }
+.btn.sm { height: 30px; padding: 0 14px; }
+.btn.lg { height: var(--control-h-lg); padding: 0 26px; }
+
+.icon-btn { border-radius: var(--radius-pill); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.icon-btn:hover { background: var(--background-secondary); }
+
+/* Inputs, selects, textareas ----------------------------------------- */
+.input, .select, .textarea {
+  height: 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  /* background-color, not the shorthand: the select's arrow is a background-image. */
+  background-color: var(--surface);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.textarea { height: auto; }
+.input::placeholder, .textarea::placeholder { color: var(--faint); }
+.input:hover:not(:disabled):not(:focus),
+.select:hover:not(:disabled):not(:focus),
+.textarea:hover:not(:disabled):not(:focus) { border-color: var(--au-color-border-card-hover); }
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.input.invalid, .input[aria-invalid='true'] { border-color: var(--red); }
+.input.invalid:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 18%, transparent); }
+.input:disabled, .select:disabled, .textarea:disabled { background-color: var(--background-secondary); color: var(--faint); cursor: not-allowed; }
+.error-text { color: var(--red); font-size: var(--font-size-caption); }
+
+/* Cards and panels: soft glass, long warm shadow ---------------------- */
+.card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--au-gradient-glass-card);
+  background-color: var(--surface);
+  box-shadow: var(--au-shadow-card-border);
+}
+:root[data-theme='dark'] .card { background: var(--surface); }
+
+/* Badges ------------------------------------------------------------- */
+.badge { font-family: var(--font-family-mono); letter-spacing: 0.04em; }
+.badge.orange { color: var(--accent-ink); }
+.badge.ink { color: var(--on-ink); }
+
+/* Chips, tabs, segmented controls: selected = ink pill ---------------- */
+.chip {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border-color: var(--border);
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.chip:hover { background: var(--surface); border-color: var(--au-color-border-card-hover); }
+.chip.active { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.chip.active .count { color: var(--on-dark-muted); }
+
+/* Navigation (sidebar) ------------------------------------------------ */
+.nav-item { color: var(--text-2); border-radius: var(--radius-pill); transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.nav-item:hover { background: var(--background-secondary); color: var(--text); }
+.nav-item.active { background: var(--ink); color: var(--on-ink); }
+.sidebar { border-right: 1px solid var(--border); }
+
+/* Tables -------------------------------------------------------------- */
+.table th { color: var(--muted); background: var(--surface-2); font-size: var(--font-size-eyebrow); }
+.table tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+.table tbody tr:focus-within { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+
+/* Toggle (switch) ----------------------------------------------------- */
+.toggle .track { transition: background var(--dur-fast) var(--ease); }
+.toggle .track::after { background: var(--white); transition: transform var(--dur-fast) var(--au-motion-easing-spring-soft); }
+.toggle input:checked + .track { background: var(--accent); }
+.toggle input:focus-visible + .track { outline: 2px solid var(--ring); outline-offset: 3px; }
+
+/* Dialogs ------------------------------------------------------------- */
+.overlay { background: var(--scrim); backdrop-filter: blur(var(--scrim-blur)); -webkit-backdrop-filter: blur(var(--scrim-blur)); animation: fade var(--dur-fast) var(--ease); }
+.modal {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--au-shadow-section-card);
+  animation: pop var(--dur) var(--au-motion-easing-spring-soft);
+}
+
+/* Toasts: ink pill, success in mint, error in red ---------------------- */
+.toast { border-radius: var(--radius-pill); box-shadow: var(--au-shadow-nav-dropdown); animation: pop var(--dur) var(--au-motion-easing-spring-soft); }
+.toast.error { background: var(--red); color: var(--surface); }
+
+/* Alerts -------------------------------------------------------------- */
+.alert-inline { border-radius: var(--radius); }
+
+/* Skeleton: warm shimmer ---------------------------------------------- */
+.skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, var(--surface-2) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+}
+
+/* Empty / error states ------------------------------------------------ */
+.state .state-icon { border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-ink); }
+.state.error .state-icon { background: var(--red-bg); color: var(--red); }
+
+/* Tooltips: [data-tip] on any element; no markup change needed -------- */
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: var(--au-z-navbar);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* The field's own focus shadow is the ring; avoid drawing the global outline too. */
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: none; }
+
+/* Hero art static fallback: same box and edge fade as the animated art. */
+.hero-art-slot { width: 100%; }
+.hero-art-static {
+  width: 100%; aspect-ratio: 2172 / 724; pointer-events: none; user-select: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 20%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 20%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+.hero-art-static img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Placement of the hero art in product screens ----------------------- */
+:root[data-theme='dark'] .light-only { display: none; }
+
+.login-art-live { width: min(68vw, 1100px); bottom: 48px; aspect-ratio: 2172 / 724; left: -4%; mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; }
+.login-art-live .hero-art-slot { position: absolute; left: 0; bottom: 0; }
+
+/* Dashboard hero: same live scene box as the login page (identical aspect, blend, slot
+   and mask handling) so the 3D object and its animation render exactly the same. */
+.hero-image-live { width: min(68vw, 1100px); aspect-ratio: 2172 / 724; mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; }
+.hero-image-live .hero-art-slot { position: absolute; left: 0; top: 0; }
+@media (max-width: 1180px) { .hero-image-live { opacity: 1; } }
+
+/* Agents table cells: language + campaign chips and the shared hover popover ---- */
+.cell-chips { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.cell-chip {
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+  font: inherit; font-size: 12px; font-weight: var(--font-weight-medium); white-space: nowrap; line-height: 1;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+tr:hover .cell-chip { border-color: var(--border-strong); }
+.cell-chip-btn { cursor: pointer; }
+.cell-chip-btn:hover, .cell-chip-btn[aria-expanded='true'] { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.cell-chip-btn:focus-visible, .cell-chip-add:focus-visible, .cell-ghost:focus-visible, .cell-pop-row:focus-visible, .cell-pop-action:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cell-chip-name span { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+.cell-chip-add { cursor: pointer; border-style: dashed; background: transparent; color: var(--muted); }
+.cell-chip-add:hover, tr:hover .cell-chip-add { border-style: solid; color: var(--text); }
+.cell-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--muted); }
+.cell-dot.green { background: var(--green); }
+.cell-dot.amber { background: var(--amber); }
+.cell-dot.grey { background: var(--muted); opacity: 0.6; }
+.cell-empty { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.cell-empty-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.cell-ghost { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-2); font: inherit; font-size: 12px; font-weight: var(--font-weight-medium); cursor: pointer; opacity: 0; transition: opacity var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
+tr:hover .cell-ghost, .cell-ghost:focus-visible { opacity: 1; }
+.cell-ghost:hover { background: var(--background-secondary); color: var(--text); }
+@media (hover: none) { .cell-ghost { opacity: 1; } }
+
+.cell-pop-wrap { display: inline-block; }
+.cell-pop {
+  position: fixed; z-index: 70; max-width: calc(100vw - 24px); padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  animation: cell-pop-in 140ms var(--ease);
+}
+@keyframes cell-pop-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cell-pop { animation: none; } }
+.cell-pop-head { padding: 6px 8px 8px; font-family: var(--font-family-mono); font-size: var(--font-size-eyebrow); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.cell-pop-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.cell-pop-list.scroll { max-height: 260px; overflow-y: auto; }
+.cell-pop-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 13px; text-align: left; }
+button.cell-pop-row { cursor: pointer; }
+button.cell-pop-row:hover { background: var(--background-secondary); }
+.cell-pop-row.static { color: var(--text-2); }
+.cell-pop-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cell-pop-meta { flex: none; font-family: var(--font-family-mono); font-size: 11px; color: var(--muted); }
+.cell-pop-foot { margin-top: 4px; padding: 6px 4px 2px; border-top: 1px solid var(--border); }
+.cell-pop-action { display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px; border: 0; border-radius: 6px; background: transparent; color: var(--text-2); font: inherit; font-size: 12px; font-weight: var(--font-weight-medium); cursor: pointer; }
+.cell-pop-action:hover { color: var(--text); background: var(--background-secondary); }
+
+.state-art { width: min(420px, 100%); margin: -8px auto -6px; }
+
+.dash-head { position: relative; }
+.dash-hero { position: absolute; right: 150px; top: -46px; width: 340px; z-index: 0; opacity: 0.95; pointer-events: none; }
+.dash-head > * { position: relative; z-index: 1; }
+.dash-head > .dash-hero { position: absolute; z-index: 0; }
+@media (max-width: 1100px) { .dash-hero { display: none; } }
+
+/* Boot / auth-check screen: brand waveform, CSS only. */
+.boot { min-height: 100vh; display: grid; place-items: center; }
+.boot svg { width: 168px; }

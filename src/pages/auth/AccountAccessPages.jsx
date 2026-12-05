@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Circle, Eye, EyeOff, MailCheck } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, MailCheck } from 'lucide-react';
 import {
   useAcceptInviteMutation,
   useForgotPasswordMutation,
@@ -9,11 +9,16 @@ import {
   useSignupMutation,
   useVerifyEmailMutation,
 } from '../../store/api/authApi';
-import { useListCampaignsQuery, useGetCompanyProfileQuery } from '../../store/api/flowApi';
-import { useListCallsQuery, useListNumbersQuery } from '../../store/api/callsApi';
 import { useAuth } from '../../lib/auth';
 import { Button, errMsg, Field, Input, PageHeader, Skeleton } from '../../components/ui';
 import { AuthLayout, BrandAuthLayout } from './LoginPage';
+import { SKIP_ROUTE } from './onboarding/OnboardingContext';
+import { OnboardingComplete } from './onboarding/OnboardingComplete';
+import { OnboardingProgress } from './onboarding/OnboardingProgress';
+import { OnboardingSkeleton } from './onboarding/OnboardingSkeleton';
+import { OnboardingStepper } from './onboarding/OnboardingStepper';
+import { useOnboardingSteps } from './onboarding/useOnboardingSteps';
+import './onboarding/onboarding.css';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const strong = (p) => p.length >= 8 && /\d/.test(p) && /[A-Za-z]/.test(p);
@@ -333,7 +338,7 @@ export function SignupPage() {
             )}
             <div className="form-grid">
               <div className="field">
-                <label htmlFor="signup-name">Your name</label>
+                <label htmlFor="signup-name">Name</label>
                 <Input id="signup-name" autoFocus autoComplete="off" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
               </div>
               <div className="field">
@@ -436,52 +441,7 @@ export function VerifyEmailPage() {
 /** P-05 Onboarding checklist (CUS-09.4): five steps to a first live call. */
 export function WelcomePage() {
   const { profile } = useAuth();
-  const prof = useGetCompanyProfileQuery();
-  const ag = useListCampaignsQuery({ limit: 50 });
-  const nums = useListNumbersQuery();
-  const cl = useListCallsQuery({ limit: 1, range: '90d' });
-  const agentList = ag.data?.items ?? [];
-  const p = {
-    profile: !!prof.data?.about?.description,
-    agent: agentList.length > 0,
-    tested: agentList.some((a) => a.published_version_id || a.last_published_at),
-    number: !!nums.data?.some((n) => n.campaign_id),
-    call: (cl.data?.total ?? 0) > 0,
-    firstAgent: agentList[0]?.id,
-  };
-  const steps = [
-    {
-      done: p?.profile,
-      title: 'Fill in your company profile',
-      text: 'Business facts every agent answers from.',
-      to: '/company',
-    },
-    {
-      done: p?.agent,
-      title: 'Create your first campaign',
-      text: 'Start from a template and pick the agent who speaks — it takes a minute.',
-      to: '/campaigns/new',
-    },
-    {
-      done: p?.tested,
-      title: 'Test it and publish',
-      text: 'Chat with the draft, then make it live.',
-      to: p?.firstAgent ? `/campaigns/${p.firstAgent}` : '/campaigns',
-    },
-    {
-      done: p?.number,
-      title: 'Attach a phone number',
-      text: 'Pick which number your campaign answers.',
-      to: '/numbers',
-    },
-    {
-      done: p?.call,
-      title: 'Make a real call',
-      text: 'Call your number, or have the campaign call you.',
-      to: '/#calls',
-    },
-  ];
-  const done = steps.filter((s) => s.done).length;
+  const { steps, done, current, loading } = useOnboardingSteps();
   return (
     <>
       <PageHeader
@@ -489,46 +449,24 @@ export function WelcomePage() {
         title={`Welcome${profile?.name ? `, ${profile.name.split(' ')[0]}` : ''}`}
         description="Five steps to your first live call."
         actions={
-          <Link to="/" className="btn ghost">
+          <Link to={SKIP_ROUTE} className="btn ghost">
             Skip for now
           </Link>
         }
       />
-      <div className="card card-pad" style={{ marginBottom: 18 }}>
-        <div className="row between">
-          <b>
-            {done} of {steps.length} done
-          </b>
-          <span className="muted small">{Math.round((done / steps.length) * 100)}%</span>
-        </div>
-        <div className="bar" style={{ marginTop: 10 }}>
-          <span style={{ width: `${(done / steps.length) * 100}%` }} />
-        </div>
-      </div>
-      <div className="stack" style={{ gap: 10 }}>
-        {steps.map((s, i) => (
-          <Link key={i} to={s.to} className="card card-pad row between" style={{ padding: '18px 22px' }}>
-            <div className="row" style={{ gap: 14 }}>
-              {s.done ? <CheckCircle2 color="var(--green)" /> : <Circle color="var(--border-strong)" />}
-              <div>
-                <div
-                  className="cell-main"
-                  style={{
-                    textDecoration: s.done ? 'line-through' : undefined,
-                    color: s.done ? 'var(--muted)' : undefined,
-                  }}
-                >
-                  {i + 1}. {s.title}
-                </div>
-                <div className="cell-sub">{s.text}</div>
-              </div>
-            </div>
-            <span className="arrow-btn">
-              <ArrowRight />
-            </span>
-          </Link>
-        ))}
-      </div>
+      {loading ? (
+        <OnboardingSkeleton />
+      ) : current === -1 ? (
+        <>
+          <OnboardingProgress steps={steps} done={done} current={current} />
+          <OnboardingComplete steps={steps} />
+        </>
+      ) : (
+        <>
+          <OnboardingProgress steps={steps} done={done} current={current} />
+          <OnboardingStepper steps={steps} current={current} />
+        </>
+      )}
     </>
   );
 }

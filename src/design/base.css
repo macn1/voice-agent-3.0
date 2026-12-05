@@ -1,0 +1,73 @@
+/* Base element styling from the handoff (body, focus, selection,
+   scrollbars, reduced motion). Loaded after global.css so it wins. */
+
+html {
+  background: var(--background);
+}
+
+body {
+  font-family: var(--au-font-family-sans);
+  color: var(--foreground);
+  background: radial-gradient(1200px 700px at 78% -10%, var(--surface) 0%, transparent 60%), var(--background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Focus: copper ring (3.3:1 on ivory, passes 3:1 for non-text). */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: var(--au-radius-focus);
+}
+
+::selection {
+  background: var(--accent-light);
+  color: var(--au-color-neutral-ink);
+}
+
+/* Inner scroll areas: thin, warm. The page scrollbar stays hidden (see global.css). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--border-strong) 80%, transparent) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* Skip link target (used by the shell in Phase 3). */
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -64px;
+  z-index: var(--au-z-skip-link);
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  transition: top var(--dur-fast) var(--ease);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

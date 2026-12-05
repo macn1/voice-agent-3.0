@@ -5,6 +5,7 @@ import { useAuth } from '../lib/auth';
 import { initials } from '../lib/format';
 import { useTheme } from '../lib/theme';
 import { ErrorBoundary } from './ErrorBoundary';
+import { PageTransition, Waveform } from './motion';
 import { Brand } from './Logo';
 
 function SideNavItem({ item }) {
@@ -190,7 +191,9 @@ export function AppShell({ sidebar, topbarRight, children }) {
           {topbarRight}
         </div>
         {/* A page that crashes shows the error here; the sidebar keeps working. */}
-        <ErrorBoundary resetKey={pathname}>{children ?? <Outlet />}</ErrorBoundary>
+        <PageTransition routeKey={pathname}>
+          <ErrorBoundary resetKey={pathname}>{children ?? <Outlet />}</ErrorBoundary>
+        </PageTransition>
       </main>
     </div>
   );
@@ -198,8 +201,8 @@ export function AppShell({ sidebar, topbarRight, children }) {
 
 export function FullPageLoader() {
   return (
-    <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
-      <span className="spinner" style={{ width: 26, height: 26, color: 'var(--ink)' }} />
+    <div className="boot" role="status" aria-label="Loading">
+      <Waveform bars={24} height={44} color="var(--accent)" />
     </div>
   );
 }

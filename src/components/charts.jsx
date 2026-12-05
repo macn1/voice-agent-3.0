@@ -6,8 +6,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { number as fmtNum } from '../lib/format';
 
 export const SERIES = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)'];
-// Sequential blue ramp (light → dark) for magnitude.
-const SEQ = ['#eef3fb', '#cde2fb', '#9ec5f4', '#6da7ec', '#3987e5', '#256abf', '#184f95', '#0d366b'];
+// Sequential copper ramp (light → dark) for magnitude, derived from the accent token.
+const SEQ = [8, 20, 34, 48, 62, 76, 90].map((p) => `color-mix(in srgb, var(--accent) ${p}%, var(--surface))`).concat('color-mix(in srgb, var(--accent) 70%, var(--ink))');
 
 function niceMax(v) {
   if (v <= 0) return 1;
@@ -47,7 +47,7 @@ export function Legend({ series }) {
  * Time series. `kind="bar"` draws grouped bars per x; `kind="line"` draws
  * 2px lines with a crosshair. Every series shares one y-axis.
  */
-export function TimeChart({ data, x, series, kind = 'bar', height = 220, format = (v) => fmtNum(v) }) {
+export function TimeChart({ data, x, series, kind = 'bar', height = 220, format = (v) => fmtNum(v), label = 'Chart' }) {
   const ref = useRef(null);
   const [hover, setHover] = useState(null);
   // Draw at the real container width so text and marks keep their size.
@@ -75,7 +75,7 @@ export function TimeChart({ data, x, series, kind = 'bar', height = 220, format 
   return (
     <div className="chart" ref={ref}>
       <Legend series={series} />
-      <svg width={W} height={height} viewBox={`0 0 ${W} ${height}`} role="img" onMouseLeave={() => setHover(null)}>
+      <svg width={W} height={height} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={label} onMouseLeave={() => setHover(null)}>
         <g className="grid">
           {ticks.map((t) => (
             <line key={t} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} />
@@ -134,7 +134,7 @@ export function TimeChart({ data, x, series, kind = 'bar', height = 220, format 
                 cy={y(Number(data[hover][s.key] ?? 0))}
                 r={4}
                 fill={SERIES[k]}
-                stroke="#fff"
+                stroke="var(--surface)"
                 strokeWidth={2}
               />
             ))}
@@ -332,7 +332,7 @@ function smoothPath(pts) {
  * Futuristic area chart: smooth glowing lines over soft gradient fills, with a
  * crosshair + tooltip. Series 0 is the "total", series 1 the "good" subset.
  */
-export function AreaChart({ data, x, series, height = 240, format = (v) => fmtNum(v) }) {
+export function AreaChart({ data, x, series, height = 240, format = (v) => fmtNum(v), label = 'Chart' }) {
   const ref = useRef(null);
   const [hover, setHover] = useState(null);
   const [W, setW] = useState(640);
@@ -366,7 +366,7 @@ export function AreaChart({ data, x, series, height = 240, format = (v) => fmtNu
 
   return (
     <div className="chart area-chart" ref={ref}>
-      <svg width={W} height={height} viewBox={`0 0 ${W} ${height}`} role="img" onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
+      <svg width={W} height={height} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={label} onMouseMove={onMove} onMouseLeave={() => setHover(null)}>
         <defs>
           {series.map((s, k) => (
             <linearGradient key={s.key} id={`${uid}-g${k}`} x1="0" y1="0" x2="0" y2="1">
@@ -450,11 +450,11 @@ export function AreaChart({ data, x, series, height = 240, format = (v) => fmtNu
 
 /** Tiny trend line for KPI tiles. */
 export function Sparkline({ values, color = 'var(--series-1)', width = 96, height = 32 }) {
+  const id = useRef(`sp${Math.random().toString(36).slice(2, 8)}`).current;
   if (!values || values.length < 2) return null;
   const max = Math.max(1, ...values);
   const pts = values.map((v, i) => [(i / (values.length - 1)) * width, height - 3 - (v / max) * (height - 8)]);
   const line = smoothPath(pts);
-  const id = useRef(`sp${Math.random().toString(36).slice(2, 8)}`).current;
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
       <defs>

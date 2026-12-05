@@ -353,7 +353,7 @@ function LiveVoice({ call, session, draft, onReset }) {
         <Badge tone={STATE_TONE[state]}>{STATE_LABEL[state] ?? 'Connecting'}</Badge>
       </div>
       <div style={{ height: 4, borderRadius: 2, background: 'var(--border)', overflow: 'hidden' }} title="Your microphone">
-        <div style={{ height: '100%', width: `${Math.round(level * 100)}%`, background: 'var(--green, #1a8a55)', transition: 'width 80ms linear' }} />
+        <div style={{ height: '100%', width: `${Math.round(level * 100)}%`, background: 'var(--green)', transition: 'width 80ms linear' }} />
       </div>
       <Bubbles turns={turns} busy={false} endRef={endRef} />
       {ended ? (

@@ -1,0 +1,41 @@
+/* Motion CSS: keyframes and utilities for src/components/motion.
+   Durations and easings come from the design tokens. */
+
+@keyframes wf-pulse {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1.15); }
+}
+@keyframes dash-flow { to { stroke-dashoffset: -20; } }
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* TextReveal mask: each line slides up out of an overflow-hidden row. */
+.tr-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.tr-inner { display: block; }
+
+.wave-bar { transform-origin: center; animation: wf-pulse 1.1s ease-in-out infinite; will-change: transform; }
+.dash-flow { stroke-dasharray: 4 6; animation: dash-flow 1.4s linear infinite; }
+.caret::after { content: ''; display: inline-block; width: 0.08em; height: 1em; margin-left: 2px; background: currentColor; vertical-align: -0.12em; animation: caret 1s steps(1) infinite; }
+
+/* Hover lift: 2px on product screens (the website uses 2-7px). */
+.au-lift { transition: translate var(--au-motion-duration-hover-lift) var(--au-motion-easing-out-expo), box-shadow var(--au-motion-duration-hover-lift) ease, border-color var(--dur-fast) var(--ease); }
+.au-lift:hover { translate: 0 -2px; box-shadow: var(--au-shadow-card-border-hover); border-color: var(--au-color-border-card-hover); }
+
+/* Underline that draws in from the left on hover (nav links, text links). */
+.au-underline { position: relative; }
+.au-underline::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--au-motion-duration-hover-lift) var(--au-motion-easing-out-expo); }
+.au-underline:hover::after, .au-underline[aria-current='page']::after { transform: scaleX(1); }
+
+/* Entrance for empty / error states and other late-arriving blocks. */
+.state, .au-rise { animation: rise-in var(--au-motion-duration-slow) var(--au-motion-easing-reveal) both; }
+
+/* Pause every loop in a section that is off screen: data-live={live} from useInViewFlags(). */
+[data-live='false'] *, [data-live='false'] *::before, [data-live='false'] *::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-bar, .dash-flow, .caret::after, .state, .au-rise { animation: none !important; }
+  .au-lift:hover { translate: none; }
+}

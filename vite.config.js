@@ -58,7 +58,15 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   const local = env.VITE_LOCAL_SERVICES === '1';
   return {
-    plugins: [react()],
+    plugins: [
+      react(),
+      {
+        // Social-card images need an absolute URL. Set VITE_SITE_URL (no trailing slash) for production;
+        // when unset the tags fall back to root-relative paths, which work in the browser but not for crawlers.
+        name: 'site-url',
+        transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', (env.VITE_SITE_URL || '').replace(/[/]$/, '')),
+      },
+    ],
     server: {
       port: 5173,
       proxy: local ? localProxy() : clusterProxy(env.VITE_PROXY_TARGET || 'http://13.202.147.103'),

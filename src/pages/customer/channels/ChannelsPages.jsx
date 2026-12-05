@@ -1092,7 +1092,7 @@ export function BroadcastsPage() {
                                 {
                                   label: 'Sent',
                                   value: Math.max(0, b.stats.sent - b.stats.delivered - b.stats.failed),
-                                  color: '#b8b6b1',
+                                  color: 'var(--faint)',
                                 },
                                 {
                                   label: 'Failed',

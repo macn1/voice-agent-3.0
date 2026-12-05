@@ -28,6 +28,9 @@ import { number, titleCase } from '../../lib/format';
 import { REFUSAL_COPY, useBilling, useEntitlements } from './billingContext';
 import { SETTINGS_GROUPS } from './settings/settingsNav';
 
+import { OnboardingProvider } from '../auth/onboarding/OnboardingContext';
+import { SetupPillGate } from '../auth/onboarding/SetupPill';
+
 const SECTIONS = [
   {
     items: [
@@ -186,7 +189,7 @@ function ReturnBar() {
 
 export function CustomerLayout() {
   return (
-    <>
+    <OnboardingProvider>
       <AppShell
         sidebar={<Sidebar sections={SECTIONS} footer={FOOTER} />}
         topbarRight={
@@ -212,6 +215,7 @@ export function CustomerLayout() {
           <Outlet />
         </div>
       </AppShell>
-    </>
+      <SetupPillGate />
+    </OnboardingProvider>
   );
 }

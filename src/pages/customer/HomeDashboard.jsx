@@ -6,6 +6,7 @@ import { useListCallsQuery } from '../../store/api/callsApi';
 import { useListConversationsQuery } from '../../store/api/integrationApi';
 import { number } from '../../lib/format';
 import { StatusBadge } from '../../components/ui';
+import { Counter, Stagger, StaggerItem } from '../../components/motion';
 import { AreaChart, Sparkline } from '../../components/charts';
 import { useBilling } from './billingContext';
 
@@ -55,6 +56,7 @@ export function HomeDashboard() {
           tone: 'blue',
           label: 'Total calls',
           value: number(d.calls),
+          raw: d.calls,
           hint: 'Last 12 months',
           spark: spark('calls'),
           onClick: () => document.getElementById('calls')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
@@ -64,6 +66,7 @@ export function HomeDashboard() {
           tone: 'orange',
           label: 'Minutes used',
           value: number(minutesUsed),
+          raw: minutesUsed,
           hint: includedMinutes ? `of ${number(includedMinutes)} in your plan` : 'This billing period',
           meter: includedMinutes ? Math.min(1, minutesUsed / includedMinutes) : undefined,
           onClick: () => navigate('/settings/usage'),
@@ -115,16 +118,16 @@ export function HomeDashboard() {
       )}
 
       {d && (
-        <div className="dash-kpis">
+        <Stagger className="dash-kpis" gap={0.05} y={12}>
           {kpis.map((k) => (
-            <div key={k.label} className={`card dash-kpi tone-${k.tone}${k.onClick ? ' clickable' : ''}`} onClick={k.onClick}>
+            <StaggerItem key={k.label} y={12} className={`card dash-kpi tone-${k.tone}${k.onClick ? ' clickable' : ''}`} onClick={k.onClick}>
               <div className="dash-kpi-top">
                 <span className="dash-kpi-icon">
                   <k.icon size={18} />
                 </span>
                 <span className="dash-kpi-label">{k.label}</span>
               </div>
-              <div className="dash-kpi-value">{k.value}</div>
+              <div className="dash-kpi-value">{typeof k.raw === 'number' ? <Counter to={k.raw} format={(v) => number(Math.round(v))} /> : k.value}</div>
               <div className="dash-kpi-foot">
                 <span className="dash-kpi-hint">{k.hint}</span>
                 {k.spark && <Sparkline values={k.spark} color={`var(--tone-${k.tone})`} />}
@@ -134,9 +137,9 @@ export function HomeDashboard() {
                   <span style={{ width: `${Math.max(2, k.meter * 100)}%` }} />
                 </div>
               )}
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       )}
 
       <div className="dash-main">

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AudioLines } from 'lucide-react';
 import { errMsg, useToast } from '../../components/ui';
 import { useTheme } from '../../lib/theme';
+import { HeroArt } from '../../visuals';
 import { useLazyListCampaignsQuery } from '../../store/api/flowApi';
 import { AgentPromptBox, UseCaseGallery } from './AgentStarter';
 import { HomeDashboard } from './HomeDashboard';
@@ -25,7 +26,13 @@ export function HomePage() {
 
   return (
     <>
-      <img className="hero-image" src={theme === 'dark' ? '/dark.png' : '/hero.png'} alt="" aria-hidden="true" draggable="false" />
+      <div className="hero-image hero-image-live" aria-hidden="true">
+        {theme === 'dark' ? (
+          <HeroArt use3d variant="dark" noImage fallbackSrc="/dark.png" />
+        ) : (
+          <HeroArt use3d />
+        )}
+      </div>
       <section className="hero">
         <div className="eyebrow">
           Welcome to <b>Aurlynn</b>

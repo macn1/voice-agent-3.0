@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { HeroArt } from '../visuals';
+import { cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Construction, Inbox, Lock, RotateCw, X, XCircle } from 'lucide-react';
@@ -104,9 +105,14 @@ export function SegmentTabs({ value, onChange, items }) {
 
 /* States ------------------------------------------------------------- */
 
-export function EmptyState({ icon, title, description, action }) {
+export function EmptyState({ icon, title, description, action, art }) {
   return (
     <div className="state">
+      {art && (
+        <div className="state-art light-only" aria-hidden="true">
+          <HeroArt priority={false} />
+        </div>
+      )}
       <div className="state-icon">{icon ?? <Inbox />}</div>
       <h3>{title}</h3>
       {description && <p>{description}</p>}
@@ -229,11 +235,32 @@ export function Pager({ offset, limit, count, total, onChange }) {
 /* Forms -------------------------------------------------------------- */
 
 export function Field({ label, hint, error, children, className = '' }) {
+  // Associate the label, message and control for assistive tech. Only a single
+  // element child is enhanced, and ids the caller already set are kept.
+  const uid = useId();
+  const control = isValidElement(children) ? children : null;
+  const controlId = control?.props.id ?? `${uid}-control`;
+  const msgId = `${uid}-msg`;
+  const hasMsg = Boolean(error || hint);
   return (
     <div className={`field ${className}`}>
-      <label>{label}</label>
-      {children}
-      {error ? <span className="error-text">{error}</span> : hint ? <span className="hint">{hint}</span> : null}
+      <label htmlFor={control ? controlId : undefined}>{label}</label>
+      {control
+        ? cloneElement(control, {
+            id: controlId,
+            'aria-describedby': control.props['aria-describedby'] ?? (hasMsg ? msgId : undefined),
+            'aria-invalid': control.props['aria-invalid'] ?? (error ? true : undefined),
+          })
+        : children}
+      {error ? (
+        <span id={msgId} className="error-text">
+          {error}
+        </span>
+      ) : hint ? (
+        <span id={msgId} className="hint">
+          {hint}
+        </span>
+      ) : null}
     </div>
   );
 }
