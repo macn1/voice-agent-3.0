@@ -132,3 +132,253 @@
   --series-3: var(--au-color-neutral-muted-ink);
   --series-4: var(--au-color-warm-amber);
 }
+
+/* ==================================================================
+   Login v2 & Voice Orb scene tokens (scoped; global --accent untouched).
+   ================================================================== */
+:root {
+  --login-accent: var(--au-color-warm-amber);
+  --login-accent-ink: color-mix(in srgb, var(--au-color-warm-amber-lo) 82%, var(--au-color-neutral-ink));
+  --login-accent-soft: color-mix(in srgb, var(--au-color-warm-peach-node) 44%, var(--surface));
+  --login-accent-border: color-mix(in srgb, var(--au-color-warm-amber) 24%, var(--surface));
+  --login-accent-ring: color-mix(in srgb, var(--au-color-warm-amber) 22%, transparent);
+
+  --login-bg: linear-gradient(180deg, #fbf7f2 0%, #f6eee6 100%);
+  --login-bg-glow: radial-gradient(
+    ellipse 40vw 36vw at 30% 64%,
+    rgba(243, 227, 204, 0.28) 0%,
+    rgba(243, 227, 204, 0) 72%
+  );
+  --login-headline-ink: #16161b;
+  --login-headline-soft: #737379;
+  --login-subtext: #5c5b60;
+  --login-footer: #6f6d72;
+  --login-badge-text: #2e2d32;
+  --login-card-bg: #ffffff;
+  --login-card-border: rgba(224, 214, 204, 0.85);
+  --login-card-shadow:
+    0 2px 6px rgba(24, 20, 16, 0.03),
+    0 18px 44px -16px rgba(48, 36, 24, 0.11),
+    0 36px 80px -28px rgba(80, 56, 34, 0.09);
+  --login-input-bg: #faf9f8;
+  --login-input-border: #e3ded9;
+  --login-input-placeholder: #8b898e;
+  --login-input-icon: #4d4c52;
+  --login-btn-bg: #151620;
+  --login-btn-bg-hover: #212333;
+  --login-btn-fg: #ffffff;
+  --login-btn-shadow: 0 10px 26px -10px rgba(21, 22, 32, 0.48);
+  --login-btn-shadow-hover: 0 14px 32px -10px rgba(21, 22, 32, 0.56);
+  --login-toggle-bg: rgba(255, 255, 255, 0.8);
+  --login-toggle-border: rgba(218, 212, 206, 0.85);
+
+  /* Voice Orb & Glass Pearl Lenses palette (light — defined champagne gold on cream) */
+  --orb-haze-core: rgba(243, 227, 204, 0.22);
+  --orb-haze-mid: rgba(243, 227, 204, 0.06);
+  --orb-glass-top: rgba(255, 255, 255, 0.38);
+  --orb-glass-mid: rgba(255, 251, 244, 0.18);
+  --orb-glass-bottom: rgba(246, 231, 207, 0.12);
+  --orb-glass-edge: rgba(246, 231, 207, 0.1);
+  --orb-inner-glow: rgba(243, 227, 204, 0.14);
+  --orb-refraction-shadow: rgba(232, 205, 160, 0.3);
+  --orb-rim-width: 0.9px;
+  --orb-rim-bright: rgba(255, 255, 255, 0.95);
+  --orb-rim-warm: rgba(227, 197, 143, 0.55);
+  --orb-specular: rgba(255, 255, 255, 0.9);
+  --orb-glint-opacity: 1;
+  --orb-bevel-opacity: 0.12;
+  --orb-outer-halo: rgba(243, 227, 204, 0.16);
+  --orb-drop-shadow: rgba(150, 110, 50, 0.14);
+
+  /* Breathing halo centerpiece (light — champagne core dot + #B8863A concentric rings) */
+  --orb-halo-bloom-core: rgba(255, 255, 255, 0.95);
+  --orb-halo-bloom-mid: rgba(251, 233, 196, 0.35);
+  --orb-halo-ring-color: rgba(255, 255, 255, 0.45);
+  --orb-halo-ring-width: 0.8px;
+  --orb-halo-primary-ring-opacity: 1;
+  --orb-halo-ring-extra-opacity: 0;
+  --orb-halo-core: #ffffff;
+  --orb-halo-core-opacity: 0.95;
+  --orb-halo-core-ring: rgba(255, 255, 255, 0);
+  --orb-halo-glow: rgba(251, 233, 196, 0.35);
+  --orb-halo-ring-bright: rgba(255, 255, 255, 0.45);
+  --orb-halo-ring-soft: rgba(255, 255, 255, 0);
+  --orb-halo-ring-scale: 1;
+  --orb-halo-core-glow-opacity: 1;
+  --orb-halo-ripple: rgba(255, 255, 255, 0.65);
+
+  /* Light ribbons (defined champagne gold, normal blend) */
+  --orb-main-core-width: 1.2px;
+  --orb-comp-core-width: 1.1px;
+  --orb-ribbon-gold-start: rgba(227, 197, 143, 0.88);
+  --orb-ribbon-gold-mid: rgba(255, 249, 238, 0.96);
+  --orb-ribbon-gold-end: rgba(227, 197, 143, 0.85);
+  --orb-ribbon-comp: rgba(227, 197, 143, 0.88);
+  --orb-ribbon-mid: #f0d9a8;
+  --orb-ribbon-sheet: #f6e6c4;
+  --orb-ribbon-core: #ffffff;
+  --orb-ribbon-sweep: #ffffff;
+  --orb-ribbon-blend: normal;
+  --orb-ribbon-sheet-blend: normal;
+  --orb-ribbon-highlight-opacity: 0.85;
+  --orb-main-core-opacity: 1;
+  --orb-comp-opacity: 0.5;
+  --orb-mid-opacity-scale: 1;
+  --orb-sheet-opacity: 1;
+  --orb-bloom-opacity: 0.95;
+  --orb-crossing-opacity: 0.5;
+
+  /* Light glass lenses (white 0.42 center / 0.14 edge, 0.5 sheen, 0.85 champagne rim, 10px blur shadow) */
+  --orb-lens-rim-width: 0.8px;
+  --orb-lens-fill-top: rgba(255, 255, 255, 0.24);
+  --orb-lens-fill-center: rgba(255, 255, 255, 0.1);
+  --orb-lens-fill-bottom: rgba(255, 255, 255, 0.32);
+  --orb-lens-refract: rgba(243, 227, 204, 0.1);
+  --orb-lens-bevel: rgba(255, 255, 255, 0.7);
+  --orb-lens-streak: #ffffff;
+  --orb-lens-streak-opacity: 0.55;
+  --orb-lens-center: rgba(255, 255, 255, 0.24);
+  --orb-lens-edge: rgba(255, 255, 255, 0.1);
+  --orb-lens-sheen: rgba(255, 255, 255, 0.5);
+  --orb-lens-rim-gold: rgba(227, 197, 143, 0.5);
+  --orb-lens-rim-cream: rgba(255, 255, 255, 0.95);
+  --orb-lens-outer-ring: rgba(0, 0, 0, 0);
+  --orb-lens-shadow: rgba(150, 110, 50, 0.08);
+  --orb-lens-icon: #b9a27a;
+  --orb-lens-icon-opacity: 0.4;
+
+  /* Light glossy floor & reflection (champagne visibility without orange wash) */
+  --orb-floor-glow: rgba(229, 196, 144, 0.44);
+  --orb-floor-core: rgba(255, 242, 214, 0.88);
+  --orb-floor-core-opacity: 0;
+  --orb-floor-opacity: 1;
+  --orb-floor-shadow: rgba(150, 110, 50, 0.06);
+  --orb-floor-line: rgba(218, 184, 130, 0.28);
+  --orb-floor-streak: rgba(232, 206, 162, 0.72);
+  --orb-streak-opacity-scale: 1.15;
+  --orb-reflection-opacity: 0.26;
+  --orb-ripple: rgba(227, 197, 143, 0.55);
+}
+
+:root[data-theme='dark'] {
+  --login-accent: #ff963c;
+  --login-accent-ink: #ffad63;
+  --login-accent-soft: rgba(255, 150, 60, 0.1);
+  --login-accent-border: rgba(255, 164, 88, 0.24);
+  --login-accent-ring: rgba(255, 150, 60, 0.26);
+
+  /* Neutral deep charcoal, saturation < 6% (no brown cast) */
+  --login-bg: linear-gradient(180deg, #111112 0%, #151514 100%);
+  --login-bg-glow: radial-gradient(
+    ellipse 32vw 28vw at 30% 64%,
+    rgba(255, 176, 98, 0.12) 0%,
+    rgba(255, 176, 98, 0) 68%
+  );
+  --login-headline-ink: #f5f5f7;
+  --login-headline-soft: #8e8e93;
+  --login-subtext: #adadb2;
+  --login-footer: #8e8e93;
+  --login-badge-text: #f0f0f3;
+  --login-card-bg: #1a1a19;
+  --login-card-border: rgba(255, 255, 255, 0.08);
+  --login-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 64px -20px rgba(0, 0, 0, 0.78),
+    0 8px 24px -10px rgba(0, 0, 0, 0.52);
+  --login-input-bg: #131314;
+  --login-input-border: rgba(255, 255, 255, 0.11);
+  --login-input-placeholder: #7e7e84;
+  --login-input-icon: #a8a8ae;
+  --login-btn-bg: #f5f5f7;
+  --login-btn-bg-hover: #ffffff;
+  --login-btn-fg: #111112;
+  --login-btn-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.7);
+  --login-btn-shadow-hover: 0 14px 34px -10px rgba(255, 150, 60, 0.22);
+  --login-toggle-bg: rgba(26, 26, 25, 0.85);
+  --login-toggle-border: rgba(255, 255, 255, 0.12);
+
+  /* Voice Orb & Glass Pearl Lenses palette (neutral dark studio — preserved) */
+  --orb-haze-core: rgba(255, 158, 72, 0.12);
+  --orb-haze-mid: rgba(255, 146, 52, 0.04);
+  --orb-glass-top: rgba(255, 240, 224, 0.14);
+  --orb-glass-mid: rgba(255, 210, 165, 0.06);
+  --orb-glass-bottom: rgba(242, 166, 88, 0.1);
+  --orb-glass-edge: rgba(255, 224, 190, 0.05);
+  --orb-inner-glow: rgba(255, 156, 68, 0.18);
+  --orb-refraction-shadow: rgba(242, 152, 64, 0.22);
+  --orb-rim-width: 1.25px;
+  --orb-rim-bright: rgba(255, 244, 232, 0.66);
+  --orb-rim-warm: rgba(245, 176, 76, 0.62);
+  --orb-specular: rgba(255, 250, 244, 0.66);
+  --orb-glint-opacity: 0.45;
+  --orb-bevel-opacity: 0.24;
+  --orb-outer-halo: rgba(255, 156, 64, 0.15);
+  --orb-drop-shadow: rgba(0, 0, 0, 0);
+
+  /* Breathing halo centerpiece (dark — warm cream luminous core & slightly brighter rings) */
+  --orb-halo-bloom-core: rgba(255, 246, 230, 0.92);
+  --orb-halo-bloom-mid: rgba(255, 198, 132, 0.55);
+  --orb-halo-ring-color: rgba(245, 178, 86, 0.82);
+  --orb-halo-ring-width: 1.1px;
+  --orb-halo-primary-ring-opacity: 0.55;
+  --orb-halo-ring-extra-opacity: 1;
+  --orb-halo-core: #fff6e6;
+  --orb-halo-core-opacity: 0.92;
+  --orb-halo-core-ring: rgba(0, 0, 0, 0);
+  --orb-halo-glow: rgba(255, 198, 132, 0.85);
+  --orb-halo-ring-bright: rgba(255, 244, 224, 0.96);
+  --orb-halo-ring-soft: rgba(245, 178, 86, 0.82);
+  --orb-halo-ring-scale: 0.94;
+  --orb-halo-core-glow-opacity: 0.86;
+  --orb-halo-ripple: rgba(255, 186, 98, 0.68);
+
+  /* Dark ribbons (screen additive glow preserved) */
+  --orb-main-core-width: 1.65px;
+  --orb-comp-core-width: 1.4px;
+  --orb-ribbon-gold-start: #fff4df;
+  --orb-ribbon-gold-mid: #ffdcb0;
+  --orb-ribbon-gold-end: #f5b04c;
+  --orb-ribbon-comp: #ffd9a8;
+  --orb-ribbon-mid: #f0953c;
+  --orb-ribbon-sheet: #ffd9a8;
+  --orb-ribbon-core: #fff8ec;
+  --orb-ribbon-sweep: #fffdf8;
+  --orb-ribbon-blend: screen;
+  --orb-ribbon-sheet-blend: screen;
+  --orb-ribbon-highlight-opacity: 0;
+  --orb-main-core-opacity: 0.92;
+  --orb-comp-opacity: 0.72;
+  --orb-mid-opacity-scale: 1.15;
+  --orb-sheet-opacity: 0.85;
+  --orb-bloom-opacity: 0.92;
+  --orb-crossing-opacity: 0.2;
+
+  --orb-lens-rim-width: 1.05px;
+  --orb-lens-fill-top: rgba(255, 246, 236, 0.04);
+  --orb-lens-fill-center: rgba(255, 238, 218, 0.05);
+  --orb-lens-fill-bottom: rgba(255, 224, 186, 0.11);
+  --orb-lens-refract: rgba(255, 224, 186, 0.06);
+  --orb-lens-bevel: rgba(255, 248, 238, 0.2);
+  --orb-lens-streak: #fff8ec;
+  --orb-lens-streak-opacity: 0.12;
+  --orb-lens-center: rgba(255, 246, 236, 0.04);
+  --orb-lens-edge: rgba(255, 224, 186, 0.11);
+  --orb-lens-sheen: rgba(255, 248, 238, 0.2);
+  --orb-lens-rim-gold: rgba(245, 178, 82, 0.66);
+  --orb-lens-rim-cream: rgba(255, 242, 224, 0.54);
+  --orb-lens-outer-ring: rgba(245, 178, 82, 0);
+  --orb-lens-shadow: rgba(0, 0, 0, 0);
+  --orb-lens-icon: #f5dec2;
+  --orb-lens-icon-opacity: 0.5;
+
+  --orb-floor-glow: rgba(255, 154, 62, 0.72);
+  --orb-floor-core: rgba(255, 202, 134, 0.84);
+  --orb-floor-core-opacity: 0.72;
+  --orb-floor-opacity: 0.45;
+  --orb-floor-shadow: rgba(0, 0, 0, 0.22);
+  --orb-floor-line: rgba(255, 172, 82, 0.08);
+  --orb-floor-streak: rgba(255, 172, 82, 0.75);
+  --orb-streak-opacity-scale: 2.14;
+  --orb-reflection-opacity: 0.22;
+  --orb-ripple: rgba(255, 172, 86, 0.72);
+}

@@ -1,0 +1,50 @@
+.voice-orb-scene {
+  position: relative;
+  width: 100%;
+  user-select: none;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.voice-orb-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Smooth 250ms theme cross-fade on SVG paint attributes without restarting rAF */
+.voice-orb-svg stop,
+.voice-orb-svg circle,
+.voice-orb-svg ellipse,
+.voice-orb-svg rect,
+.voice-orb-svg path {
+  transition:
+    stop-color 250ms ease,
+    fill 250ms ease,
+    stroke 250ms ease;
+}
+
+.voice-orb-placeholder {
+  width: 100%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse 55% 50% at 50% 50%,
+    var(--orb-haze-core) 0%,
+    var(--orb-haze-mid) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+  transition: background 250ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-orb-svg stop,
+  .voice-orb-svg circle,
+  .voice-orb-svg ellipse,
+  .voice-orb-svg rect,
+  .voice-orb-svg path {
+    transition: none;
+  }
+}

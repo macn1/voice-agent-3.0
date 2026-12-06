@@ -1,13 +1,17 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { ArrowRight, AudioLines, Eye, EyeOff, Mail } from 'lucide-react';
+import { m } from 'framer-motion';
 import { loginErrorMessage, useAuth } from '../../lib/auth';
 import { Button, Input } from '../../components/ui';
 import { ThemeToggle } from '../../components/Shell';
 import { useTheme } from '../../lib/theme';
 import { Reveal } from '../../components/motion';
+import { ease } from '../../components/motion/tokens';
 import { HeroArt as LiveHeroArt } from '../../visuals';
+import { VoiceOrbLazy } from '../../components/visuals/voice-orb';
 import { HeroArt, LogoMark, Wordmark } from '../../components/Logo';
+import './login-v2.css';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -38,9 +42,80 @@ export function AuthLayout({ children }) {
   );
 }
 
+function LoginBackdrop() {
+  return <div className="login-v2-backdrop" aria-hidden="true" />;
+}
+
 /** Two-column brand frame shared by sign-in and sign-up; `children` is the card. */
-export function BrandAuthLayout({ title, soft, lead, children }) {
+export function BrandAuthLayout({ title, soft, lead, badge, variant, children }) {
   const { theme } = useTheme();
+
+  if (variant === 'login') {
+    const hasAccentPeriod = typeof soft === 'string' && soft.endsWith('.');
+    const softBody = hasAccentPeriod ? soft.slice(0, -1) : soft;
+    const headingLabel = `${title} ${soft}`;
+
+    return (
+      <div className="login login--v2">
+        <LoginBackdrop />
+
+        <div className="login-theme">
+          <ThemeToggle />
+        </div>
+
+        <section className="login-v2-intro">
+          <div className="login-brand">
+            <LogoMark size={44} />
+            <Wordmark height={11} />
+          </div>
+
+          <div className="login-v2-copy">
+            {badge && (
+              <m.div
+                className="login-v2-badge"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: ease.reveal, delay: 0 }}
+              >
+                <span className="login-v2-badge-icon" aria-hidden="true">
+                  <AudioLines size={15} strokeWidth={2.2} />
+                </span>
+                <span>{badge}</span>
+              </m.div>
+            )}
+
+            <m.h1
+              aria-label={headingLabel}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: ease.reveal, delay: 0.08 }}
+            >
+              {title} <span className="soft">{softBody}</span>
+              {hasAccentPeriod && <span className="accent-dot" aria-hidden="true" />}
+            </m.h1>
+
+            <m.p
+              className="login-v2-lead"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: ease.reveal, delay: 0.16 }}
+            >
+              {lead}
+            </m.p>
+          </div>
+
+          <div className="login-v2-foot">© 2026 Aurlynn · Voice agents for India</div>
+        </section>
+
+        <div className="login-v2-orb-wrap">
+          <VoiceOrbLazy variant="login" />
+        </div>
+
+        <section className="login-v2-panel">{children}</section>
+      </div>
+    );
+  }
+
   return (
     <div className="login">
       {theme === 'dark' ? (
@@ -118,12 +193,18 @@ export function LoginPage() {
   };
 
   return (
-    <BrandAuthLayout title="Welcome" soft="back." lead="Sign in to continue building and managing your voice agents.">
+    <BrandAuthLayout
+      variant="login"
+      badge="Voice Intelligence Platform"
+      title="Welcome"
+      soft="back."
+      lead="Sign in to continue building and managing your voice agents."
+    >
       <form className="login-card" onSubmit={submit} noValidate>
         <h2 className="login-title">Sign in to Aurlynn</h2>
-        <p className="muted">Use your work email and password.</p>
+        <p className="login-subline">Use your work email and password.</p>
 
-        <div className="stack" style={{ marginTop: 28 }}>
+        <div className="login-v2-fields">
           {notice && !error && (
             <div className="banner info" style={{ margin: 0 }}>
               {notice}
@@ -136,17 +217,22 @@ export function LoginPage() {
           )}
           <div className="field">
             <label htmlFor="login-email">Email</label>
-            <Input
-              id="login-email"
-              type="email"
-              autoComplete="email"
-              autoFocus
-              placeholder="you@company.com"
-              value={email}
-              invalid={!!emailErr}
-              aria-invalid={!!emailErr}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+            <div className="login-v2-input-wrap has-leading">
+              <span className="login-v2-leading-icon" aria-hidden="true">
+                <Mail size={17} strokeWidth={1.8} />
+              </span>
+              <Input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                autoFocus
+                placeholder="you@company.com"
+                value={email}
+                invalid={!!emailErr}
+                aria-invalid={!!emailErr}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
             {emailErr && <span className="error-text">{emailErr}</span>}
           </div>
           <div className="field">
@@ -160,34 +246,39 @@ export function LoginPage() {
                 </Link>
               )}
             </div>
-            <div className="input-wrap">
+            <div className="input-wrap login-v2-input-wrap has-trailing">
               <Input
                 id="login-password"
                 type={show ? 'text' : 'password'}
                 autoComplete="current-password"
-                placeholder="••••••••"
+                placeholder="••••••••••••"
                 value={password}
                 invalid={!!pwErr}
                 aria-invalid={!!pwErr}
                 onChange={(e) => setPassword(e.target.value)}
               />
-              <button type="button" className="input-icon" onClick={() => setShow((s) => !s)} aria-label={show ? 'Hide password' : 'Show password'}>
-                {show ? <EyeOff /> : <Eye />}
+              <button
+                type="button"
+                className="input-icon"
+                onClick={() => setShow((s) => !s)}
+                aria-label={show ? 'Hide password' : 'Show password'}
+              >
+                {show ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
             {pwErr && <span className="error-text">{pwErr}</span>}
           </div>
-          <Button type="submit" variant="primary" size="lg" block loading={busy} style={{ marginTop: 6 }}>
-            Sign in <ArrowRight />
+          <Button type="submit" variant="primary" size="lg" block loading={busy} className="login-v2-submit">
+            Sign in <ArrowRight size={17} />
           </Button>
         </div>
 
         {!isAdmin && (
           <>
             <div className="login-divider">
-              <span>or</span>
+              <span>OR</span>
             </div>
-            <p className="small muted" style={{ textAlign: 'center' }}>
+            <p className="login-v2-signup-note">
               Don&apos;t have an account?{' '}
               <Link to="/signup" className="login-link">
                 Create account
