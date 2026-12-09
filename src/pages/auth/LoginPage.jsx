@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, AudioLines, Eye, EyeOff, Mail } from 'lucide-react';
-import { m } from 'framer-motion';
+import { ArrowRight, Eye, EyeOff, Mail } from 'lucide-react';
 import { loginErrorMessage, useAuth } from '../../lib/auth';
 import { Button, Input } from '../../components/ui';
 import { ThemeToggle } from '../../components/Shell';
 import { useTheme } from '../../lib/theme';
 import { Reveal } from '../../components/motion';
-import { ease } from '../../components/motion/tokens';
 import { HeroArt as LiveHeroArt } from '../../visuals';
 import { VoiceOrbLazy } from '../../components/visuals/voice-orb';
 import { HeroArt, LogoMark, Wordmark } from '../../components/Logo';
@@ -42,79 +40,40 @@ export function AuthLayout({ children }) {
   );
 }
 
-function LoginBackdrop() {
-  return <div className="login-v2-backdrop" aria-hidden="true" />;
+function LoginLayout({ children }) {
+  return (
+    <main className="login login--v2">
+      <div className="login-theme">
+        <ThemeToggle />
+      </div>
+
+      <section className="login-v2-intro">
+        <div className="login-brand">
+          <LogoMark size={60} />
+          <Wordmark height="var(--login-wordmark-height)" />
+        </div>
+
+        <div className="login-v2-copy">
+          <h1>Welcome <em>back<span className="accent-dot">.</span></em></h1>
+          <p className="login-v2-lead">
+            Sign in to continue building and managing your voice agents.
+          </p>
+        </div>
+
+        <div className="login-v2-orb-wrap" aria-hidden="true">
+          <VoiceOrbLazy />
+        </div>
+      </section>
+
+      <section className="login-v2-panel">{children}</section>
+      <footer className="login-v2-foot">© 2026 Aurlynn · Voice agents for India</footer>
+    </main>
+  );
 }
 
-/** Two-column brand frame shared by sign-in and sign-up; `children` is the card. */
-export function BrandAuthLayout({ title, soft, lead, badge, variant, children }) {
+/** Brand frame used by sign-up and password recovery. */
+export function BrandAuthLayout({ title, soft, lead, children }) {
   const { theme } = useTheme();
-
-  if (variant === 'login') {
-    const hasAccentPeriod = typeof soft === 'string' && soft.endsWith('.');
-    const softBody = hasAccentPeriod ? soft.slice(0, -1) : soft;
-    const headingLabel = `${title} ${soft}`;
-
-    return (
-      <div className="login login--v2">
-        <LoginBackdrop />
-
-        <div className="login-theme">
-          <ThemeToggle />
-        </div>
-
-        <section className="login-v2-intro">
-          <div className="login-brand">
-            <LogoMark size={44} />
-            <Wordmark height={11} />
-          </div>
-
-          <div className="login-v2-copy">
-            {badge && (
-              <m.div
-                className="login-v2-badge"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: ease.reveal, delay: 0 }}
-              >
-                <span className="login-v2-badge-icon" aria-hidden="true">
-                  <AudioLines size={15} strokeWidth={2.2} />
-                </span>
-                <span>{badge}</span>
-              </m.div>
-            )}
-
-            <m.h1
-              aria-label={headingLabel}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: ease.reveal, delay: 0.08 }}
-            >
-              {title} <span className="soft">{softBody}</span>
-              {hasAccentPeriod && <span className="accent-dot" aria-hidden="true" />}
-            </m.h1>
-
-            <m.p
-              className="login-v2-lead"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: ease.reveal, delay: 0.16 }}
-            >
-              {lead}
-            </m.p>
-          </div>
-
-          <div className="login-v2-foot">© 2026 Aurlynn · Voice agents for India</div>
-        </section>
-
-        <div className="login-v2-orb-wrap">
-          <VoiceOrbLazy variant="login" />
-        </div>
-
-        <section className="login-v2-panel">{children}</section>
-      </div>
-    );
-  }
 
   return (
     <div className="login">
@@ -193,14 +152,8 @@ export function LoginPage() {
   };
 
   return (
-    <BrandAuthLayout
-      variant="login"
-      badge="Voice Intelligence Platform"
-      title="Welcome"
-      soft="back."
-      lead="Sign in to continue building and managing your voice agents."
-    >
-      <form className="login-card" onSubmit={submit} noValidate>
+    <LoginLayout>
+      <form className="login-v2-form" onSubmit={submit} noValidate>
         <h2 className="login-title">Sign in to Aurlynn</h2>
         <p className="login-subline">Use your work email and password.</p>
 
@@ -287,6 +240,6 @@ export function LoginPage() {
           </>
         )}
       </form>
-    </BrandAuthLayout>
+    </LoginLayout>
   );
 }

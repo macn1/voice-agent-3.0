@@ -142,6 +142,8 @@
   --au-z-mobile-menu: 40;
   --au-z-navbar: 50;
   --au-z-skip-link: 100;
+  --au-motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --au-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
   --au-motion-easing-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --au-motion-easing-out-power3: cubic-bezier(0.215, 0.61, 0.355, 1);
   --au-motion-easing-in-out: cubic-bezier(0.83, 0, 0.17, 1);
@@ -151,6 +153,9 @@
   --au-motion-easing-merge: cubic-bezier(0.65, 0, 0.25, 1);
   --au-motion-easing-ease-in-collapse: cubic-bezier(0.5, 0, 0.75, 0);
   --au-motion-easing-tw-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --au-motion-duration-feedback: 140ms;
+  --au-motion-duration-interaction: 180ms;
+  --au-motion-duration-overlay: 240ms;
   --au-motion-duration-instant: 150ms;
   --au-motion-duration-fast: 200ms;
   --au-motion-duration-base: 250ms;

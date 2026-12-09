@@ -1,10 +1,9 @@
 import { Suspense, lazy } from 'react';
-import { SCENE_VIEWBOX } from './config';
 import './voice-orb.css';
 
 const LazyVoiceOrbScene = lazy(() => import('./VoiceOrbScene'));
 
-export function VoiceOrbPlaceholder({ size, aspect = `${SCENE_VIEWBOX.width} / ${SCENE_VIEWBOX.height}`, className = '' }) {
+export function VoiceOrbPlaceholder({ size, aspect = '1158 / 590', className = '' }) {
   const style = {
     aspectRatio: aspect,
     ...(size ? { width: typeof size === 'number' ? `${size}px` : size } : null),

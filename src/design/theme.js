@@ -281,6 +281,8 @@ export const theme = {
       ]
     },
     "cssEase": {
+      "standard": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "exit": "cubic-bezier(0.4, 0, 1, 1)",
       "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
       "out-power3": "cubic-bezier(0.215, 0.61, 0.355, 1)",
       "in-out": "cubic-bezier(0.83, 0, 0.17, 1)",
@@ -292,6 +294,9 @@ export const theme = {
       "tw-default": "cubic-bezier(0.4, 0, 0.2, 1)"
     },
     "durationMs": {
+      "feedback": 140,
+      "interaction": 180,
+      "overlay": 240,
       "instant": 150,
       "fast": 200,
       "base": 250,

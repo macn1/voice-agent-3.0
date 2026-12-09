@@ -1,50 +1,48 @@
-.voice-orb-scene {
-  position: relative;
-  width: 100%;
-  user-select: none;
-  pointer-events: none;
-  overflow: visible;
-}
-
 .voice-orb-svg {
+  --voice-orb-glass-tint: color-mix(in srgb, var(--orb-refraction-shadow), var(--orb-floor-glow) 65%);
+  --voice-orb-wave-edge: color-mix(in srgb, var(--orb-ribbon-gold-end), var(--au-color-warm-amber) 26%);
+
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
   pointer-events: none;
+  user-select: none;
 }
 
-/* Smooth 250ms theme cross-fade on SVG paint attributes without restarting rAF */
-.voice-orb-svg stop,
-.voice-orb-svg circle,
-.voice-orb-svg ellipse,
-.voice-orb-svg rect,
-.voice-orb-svg path {
+.voice-orb-envelope {
+  opacity: 0.08;
+}
+
+.voice-orb-rings {
+  opacity: 0.9;
+}
+
+[data-theme='dark'] .voice-orb-svg {
+  --voice-orb-glass-tint: var(--orb-refraction-shadow);
+  --voice-orb-wave-edge: var(--orb-ribbon-gold-end);
+}
+
+[data-theme='dark'] .voice-orb-envelope {
+  opacity: 0.1;
+}
+
+[data-theme='dark'] .voice-orb-rings {
+  opacity: 0.26;
+}
+
+.voice-orb-svg :is(stop, circle, ellipse, path, g, use) {
   transition:
-    stop-color 250ms ease,
-    fill 250ms ease,
-    stroke 250ms ease;
+    stop-color var(--login-paint),
+    fill var(--login-paint),
+    stroke var(--login-paint);
+}
+
+.voice-orb-svg :is(.voice-orb-envelope, .voice-orb-rings) {
+  transition: opacity var(--login-paint);
 }
 
 .voice-orb-placeholder {
   width: 100%;
-  border-radius: 9999px;
-  background: radial-gradient(
-    ellipse 55% 50% at 50% 50%,
-    var(--orb-haze-core) 0%,
-    var(--orb-haze-mid) 45%,
-    transparent 75%
-  );
+  background: radial-gradient(ellipse at 51% 50%, var(--orb-haze-core), transparent 70%);
   pointer-events: none;
-  transition: background 250ms ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .voice-orb-svg stop,
-  .voice-orb-svg circle,
-  .voice-orb-svg ellipse,
-  .voice-orb-svg rect,
-  .voice-orb-svg path {
-    transition: none;
-  }
 }
